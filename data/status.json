@@ -1,5 +1,7 @@
 {
- "lastAttemptAt": "2026-11-30T00:10:04.765Z",
- "ok": false,
- "code": "A 2026.11.16 응답 이상 status=200"
+    "lastAttemptAt":  "2026-11-30T00:10:08.2095005Z",
+    "ok":  false,
+    "code":  "node.exe : 수집 실패: A 2026.11.16 응답 이상 status=200\r",
+    "message":  "UWIN 로그인이 풀렸습니다. 열린 크롬 창에서 UWIN에 로그인한 뒤 다시 누르세요.",
+    "fix":  "login"
 }
