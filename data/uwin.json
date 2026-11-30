@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-11-27T02:18:52.450Z",
+ "generatedAt": "2026-11-30T05:41:49.243Z",
  "rangeFrom": "2026-10-16",
- "rangeTo": "2026-12-27",
+ "rangeTo": "2026-12-30",
  "events": [
   {
    "name": "이상욱",
@@ -611,6 +611,55 @@
    "purpose": null
   },
   {
+   "name": "김근아",
+   "tracks": [
+    "B3"
+   ],
+   "type": "출장",
+   "start": "2026-11-30",
+   "end": "2026-11-30",
+   "from": null,
+   "to": null,
+   "purpose": "Green-Loop 조성사업 업사이클링 조성물 개장식 (울산 울주군 서생면 나사리)"
+  },
+  {
+   "name": "윤순영",
+   "tracks": [
+    "B3"
+   ],
+   "type": "출장",
+   "start": "2026-11-30",
+   "end": "2026-11-30",
+   "from": null,
+   "to": null,
+   "purpose": "Green-Loop 조성사업 업사이클링 조성물 개장식 (울산 울주군 서생면 나사리)"
+  },
+  {
+   "name": "조인주",
+   "tracks": [
+    "C1",
+    "B3"
+   ],
+   "type": "출장",
+   "start": "2026-11-30",
+   "end": "2026-11-30",
+   "from": null,
+   "to": null,
+   "purpose": "Green-Loop 조성사업 업사이클링 조성물 개장식 (울산 울주군 서생면 나사리)"
+  },
+  {
+   "name": "최지현",
+   "tracks": [
+    "B3"
+   ],
+   "type": "출장",
+   "start": "2026-11-30",
+   "end": "2026-11-30",
+   "from": null,
+   "to": null,
+   "purpose": "Green-Loop 조성사업 업사이클링 조성물 개장식 (울산 울주군 서생면 나사리)"
+  },
+  {
    "name": "장준민",
    "tracks": [
     "C1",
@@ -622,6 +671,19 @@
    "from": null,
    "to": null,
    "purpose": "2026 울산 HRD혁신포럼 참석 (울산광역시)"
+  },
+  {
+   "name": "장준민",
+   "tracks": [
+    "C1",
+    "B3"
+   ],
+   "type": "출장",
+   "start": "2026-12-03",
+   "end": "2026-12-03",
+   "from": null,
+   "to": null,
+   "purpose": "2026년 앵커 성과포럼 참석 (충북 오송)"
   }
  ]
 }
