@@ -3,3 +3,7 @@ tools/
 # 팀즈 메시지는 공개 저장소에 올리지 않는다(내 PC의 위젯에서만 읽음)
 data/teams.json
 data/teams-*.json
+
+# UWIN·그룹웨어 알림(내 PC 위젯에서만)
+data/alerts.json
+data/alerts-*.json

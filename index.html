@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>센터 일정판</title>
+<title>센터 대시보드</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   :root {
@@ -17,6 +17,7 @@
     --scrim:rgba(20,18,10,.42); --shadow:0 1px 2px rgba(60,50,20,.05), 0 10px 28px rgba(60,50,20,.07);
     --c-trip:#7f9be6; --c-leave:#b3a784; --c-event:#e2b800; --c-teams:#e66bb0;
     --t-trip:#b9c9f3; --t-leave:#e9e2d2; --t-event:#f6d85c; --t-teams:#f6b9dc;
+    --pane-uwin:#c6d5f0; --pane-uwin-ink:#2a4388; --pane-uwin-dot:#2a4388; --pane-teams:#f1c9de; --pane-teams-ink:#9a2f69; --pane-teams-dot:#9a2f69;
   }
   @media (prefers-color-scheme: dark) { :root {
     --bg:#12110d; --panel:transparent; --card:#201e18; --ink:#f4efe2; --muted:#a39d88; --line:#34312a; --soft:#2a2822;
@@ -28,6 +29,7 @@
     --scrim:rgba(0,0,0,.6); --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 28px rgba(0,0,0,.3);
     --c-trip:#7f9be6; --c-leave:#a39d88; --c-event:#e2b800; --c-teams:#ff8fc8;
     --t-trip:#3a4a80; --t-leave:#3a362c; --t-event:#7a6612; --t-teams:#7a3a62;
+    --pane-uwin:#1c2640; --pane-uwin-ink:#9db4ff; --pane-uwin-dot:#9db4ff; --pane-teams:#35202c; --pane-teams-ink:#ff8fc8; --pane-teams-dot:#ff8fc8;
   } }
   * { box-sizing:border-box; }
   html, body { overflow-x:hidden; }
@@ -350,18 +352,37 @@
     main { padding:6px 2px 30px; }
     h1 { font-size:28px; }
   }
+  /* 알림: 팀즈 | UWIN */
+  .sec-t { margin:0; font-size:18px; font-weight:800; letter-spacing:-0.03em; flex:1; min-width:90px; }
+  .sec-t .badge { display:inline-block; min-width:18px; height:18px; line-height:18px; margin-left:8px; padding:0 5px; border-radius:9px; background:#f6b9dc; color:#111; font-size:11px; font-weight:700; text-align:center; vertical-align:2px; }
+  #uwinPane, #teamsPane { border-radius:34px; padding:18px 20px 20px; }
+  #uwinPane { margin-bottom:22px; background:var(--pane-uwin); }
+  #teamsPane { background:var(--pane-teams); }
+  #uwinPane .sec-t { color:var(--pane-uwin-ink); --dot:var(--pane-uwin-dot); }
+  #teamsPane .sec-t { color:var(--pane-teams-ink); --dot:var(--pane-teams-dot); }
+  #uwinPane .sec-t::before, #teamsPane .sec-t::before { content:""; display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:9px; vertical-align:1px; background:var(--dot); }
+  #uwinPane .tv-card, #teamsPane .tv-card { box-shadow:none; }
+  #uwinPane[hidden], #teamsPane[hidden] { display:none; }
+  .al-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-items:start; }
+  @media (max-width:640px) { .al-grid { grid-template-columns:minmax(0,1fr); } }
+  .tv-card h3 small { font-size:11.5px; font-weight:600; color:var(--muted); margin-left:6px; }
+  .al-item { display:block; background:var(--soft); border-radius:16px; padding:10px 14px; margin:0 0 8px; color:inherit; text-decoration:none; }
+  a.al-item:hover { filter:brightness(.97); }
+  .al-item .d { font-size:12px; color:var(--muted); font-weight:600; }
+  .al-item .t { font-size:14px; font-weight:600; margin-top:1px; word-break:keep-all; overflow-wrap:anywhere; }
+  .al-err { margin:0 0 12px; padding:9px 14px; border-radius:14px; background:var(--warn-bg); color:var(--warn); font-size:13px; font-weight:600; }
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="side">
-  <div class="brand"><b>센터 일정판</b><span>CENTER SCHEDULE</span></div>
+  <div class="brand"><b>센터 대시보드</b><span>CENTER DASHBOARD</span></div>
   <div class="side-label">보기</div>
   <div class="seg" id="trackSeg" role="group" aria-label="일정 구분">
       <button title="전체" type="button" data-track="all" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>전체</button>
       <button title="평생교육" type="button" data-track="C1" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>평생교육</button>
       <button title="탄소중립" type="button" data-track="B3" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-14 14z"/><path d="M5 19 13 11"/></svg>탄소중립</button>
-      <button title="팀즈" type="button" data-track="teams" id="teamsTab" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>팀즈<span class="badge" id="teamsBadge" hidden></span></button>
+      <button title="알림" type="button" data-track="teams" id="teamsTab" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"/></svg>알림<span class="badge" id="teamsBadge" hidden></span></button>
     </div>
   <div class="side-label">도구 · 상태</div>
   <div class="pills" id="pills"><button type="button" class="rbtn" id="uwinBtn" data-label="UWIN 새로고침" title="UWIN 출장·연가 지금 갱신" aria-label="UWIN 출장·연가 지금 갱신"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button></div>
@@ -369,8 +390,8 @@
 <main>
   <div class="top">
     <div>
-      <h1>센터 일정을<br>한눈에 확인하세요</h1>
-      <p class="tagline">평생교육 · 탄소중립 — 출장 · 연가 · 행사를 한눈에</p>
+      <h1>센터<br>대시보드</h1>
+      <p class="tagline">평생교육 · 탄소중립 — 일정과 알림을 한 화면에</p>
     </div>
     
   </div>
@@ -395,20 +416,36 @@
     <div id="weekview"></div>
     <div id="rangeNote" class="note" style="display:none"></div>
   </section>
-  <section id="teamsView" aria-label="팀즈 알림">
-    <div class="tv-head">
-      <h2>팀즈 알림</h2>
-      <div class="seg" id="roomSeg" role="group" aria-label="채팅방">
-        <button type="button" data-room="all" aria-pressed="true">전체</button>
-        <button type="button" data-room="chief" aria-pressed="false">앵커사업단 책임</button>
-        <button type="button" data-room="group" aria-pressed="false">앵커사업단 단체팀즈</button>
+  <section id="teamsView" aria-label="알림">
+    <div class="tv-head"><h2>알림</h2></div>
+    <div id="uwinPane">
+      <div class="tv-head">
+        <h3 class="sec-t">UWIN<span class="badge" id="srcBadgeUwin" hidden></span></h3>
+        <span class="upd" id="alertsUpd"></span>
+        <button type="button" class="rbtn" id="alertsBtn" title="UWIN·그룹웨어 알림 지금 읽어오기" aria-label="UWIN·그룹웨어 알림 지금 읽어오기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
       </div>
-      <span class="upd" id="teamsUpd"></span>
-      <button type="button" class="rbtn" id="teamsBtn" title="팀즈 지금 읽어오기" aria-label="팀즈 지금 읽어오기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+      <div class="al-grid">
+        <div class="tv-card"><h3>결의서 결재 <small>UWIN 결재처리</small></h3><div id="alApprove"></div></div>
+        <div class="tv-card"><h3>전자결재 <small>그룹웨어 결재할 문서</small></h3><div id="alGwApr"></div></div>
+        <div class="tv-card"><h3>메일 <small>그룹웨어 안 읽은 메일</small></h3><div id="alMail"></div></div>
+        <div class="tv-card"><h3>기타 UWIN 알림</h3><div id="alOther"></div></div>
+      </div>
     </div>
-    <div class="tv-cols">
-      <div class="tv-card"><h3>일정 · 제출 안내</h3><div id="tvItems"></div></div>
-      <div class="tv-card"><h3>최근 메시지</h3><div id="tvMsgs"></div></div>
+    <div id="teamsPane">
+      <div class="tv-head">
+        <h3 class="sec-t">팀즈<span class="badge" id="srcBadgeTeams" hidden></span></h3>
+        <div class="seg" id="roomSeg" role="group" aria-label="채팅방">
+          <button type="button" data-room="all" aria-pressed="true">전체</button>
+          <button type="button" data-room="chief" aria-pressed="false">앵커사업단 책임</button>
+          <button type="button" data-room="group" aria-pressed="false">앵커사업단 단체팀즈</button>
+        </div>
+        <span class="upd" id="teamsUpd"></span>
+        <button type="button" class="rbtn" id="teamsBtn" title="팀즈 지금 읽어오기" aria-label="팀즈 지금 읽어오기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+      </div>
+      <div class="tv-cols">
+        <div class="tv-card"><h3>일정 · 제출 안내</h3><div id="tvItems"></div></div>
+        <div class="tv-card"><h3>최근 메시지</h3><div id="tvMsgs"></div></div>
+      </div>
     </div>
   </section>
 </main>
@@ -842,16 +879,17 @@
     $('uwinBtn').classList.add('on'); $('teamsBtn').classList.add('on');
     $('uwinBtn').addEventListener('click', function () { setBusy($('uwinBtn'), true); var o = $('banners').querySelector('#uwinErr'); if (o) o.remove(); hostSend('uwin'); });
     $('teamsBtn').addEventListener('click', function () { setBusy($('teamsBtn'), true); hostSend('teams'); });
+    $('alertsBtn').classList.add('on'); $('alertsBtn').addEventListener('click', function () { setBusy($('alertsBtn'), true); var o = $('banners').querySelector('#alertsErr'); if (o) o.remove(); hostSend('alerts'); });
     HOST.addEventListener('message', function (e) {
       var d = e.data || {};
-      if (d.cmd === 'uwin' || d.cmd === 'teams') {
-        var btn = d.cmd === 'uwin' ? $('uwinBtn') : $('teamsBtn');
+      if (d.cmd === 'uwin' || d.cmd === 'teams' || d.cmd === 'alerts') {
+        var btn = d.cmd === 'uwin' ? $('uwinBtn') : d.cmd === 'alerts' ? $('alertsBtn') : $('teamsBtn');
         if (d.state === 'start') { setBusy(btn, true); return; }
         setBusy(btn, false);
-        if (d.ok) { try { sessionStorage.setItem('flash', d.cmd === 'uwin' ? 'UWIN 출장·연가를 갱신했습니다.' : '팀즈를 새로 읽어왔습니다.'); } catch (x) {} location.reload(); }
+        if (d.ok) { try { sessionStorage.setItem('flash', d.cmd === 'uwin' ? 'UWIN 출장·연가를 갱신했습니다.' : d.cmd === 'alerts' ? 'UWIN·그룹웨어 알림을 새로 읽어왔습니다.' : '팀즈를 새로 읽어왔습니다.'); sessionStorage.setItem('openSrc', d.cmd === 'alerts' ? 'uwin' : ''); } catch (x) {} location.reload(); }
         else {
           var old = $('banners').querySelector('#' + d.cmd + 'Err'); if (old) old.remove();
-          banner('⚠ ' + (d.cmd === 'uwin' ? 'UWIN 갱신 실패' : '팀즈 읽기 실패') + ' — ' + (d.message || '알 수 없는 오류'), { id: d.cmd + 'Err', acts: d.cmd === 'uwin' ? errActs(d.fix) : [['다시 시도', 'teams']] });
+          banner('⚠ ' + (d.cmd === 'uwin' ? 'UWIN 갱신 실패' : d.cmd === 'alerts' ? '알림 읽기 실패' : '팀즈 읽기 실패') + ' — ' + (d.message || '알 수 없는 오류'), { id: d.cmd + 'Err', acts: d.cmd === 'uwin' ? errActs(d.fix) : d.cmd === 'alerts' ? ((d.fix === 'login' || d.fix === 'chrome') ? [['UWIN 열기', 'login'], ['다시 시도', 'alerts']] : [['다시 시도', 'alerts']]) : [['다시 시도', 'teams']] });
         }
       }
     });
@@ -868,9 +906,11 @@
     get('data/events.json').catch(function () { return { updatedAt: null, events: [] }; }),
     get('data/status.json').catch(function () { return null; }),
     get('data/teams.json').catch(function () { return null; }),     // 내 PC 위젯에서만 존재(공개 사이트에는 올라가지 않음)
-    get('data/teams-status.json').catch(function () { return null; })
+    get('data/teams-status.json').catch(function () { return null; }),
+    get('data/alerts.json').catch(function () { return null; }),    // 내 PC 위젯에서만 존재(공개 사이트에는 올라가지 않음)
+    get('data/alerts-status.json').catch(function () { return null; })
   ]).then(function (res) {
-    var uwin = res[0], ev = res[1], status = res[2], teams = res[3], tstatus = res[4];
+    var uwin = res[0], ev = res[1], status = res[2], teams = res[3], tstatus = res[4], alerts = res[5], astatus = res[6];
     if (status && status.ok === false) {
       var fix = status.fix || (/fetch failed/.test(status.code || '') ? 'chrome' : /로그인|조회 화면/.test(status.code || '') ? 'login' : 'retry');
       var msg = status.message || (fix === 'chrome' ? '조회용 크롬이 꺼져 있어 UWIN에 접속하지 못했습니다.' : fix === 'login' ? 'UWIN 로그인이 풀려 있습니다.' : '조회에 실패했습니다.');
@@ -933,10 +973,22 @@
     try { seenBefore = localStorage.getItem('teamsSeen') || ''; } catch (e) {}
     function newest() { return ((teams && teams.messages) || []).reduce(function (m, x) { return x.at > m ? x.at : m; }, ''); }
     function unreadCount() { return ((teams && teams.messages) || []).filter(function (x) { return x.at > seenBefore && x.from !== '조인주'; }).length; }
-    if (haveTeams) {
-      $('teamsTab').hidden = false; $('lgTeams').hidden = false; TRACK_NAME.teams = '팀즈';
-      var uc = unreadCount(); if (uc) { $('teamsBadge').textContent = uc > 99 ? '99+' : String(uc); $('teamsBadge').hidden = false; }
+    var haveAlerts = !!(alerts && alerts.gw);
+    var alApprove = [], alOther = [];
+    if (haveAlerts) (alerts.uwin || []).forEach(function (a) { (/결재/.test(a.title + ' ' + (a.menu || '')) ? alApprove : alOther).push(a); });
+    function alertTotal() { return haveAlerts ? alApprove.length + alOther.length + (alerts.gw.approvalPending || 0) + (alerts.gw.mailUnread || 0) : 0; }
+    var src = 'teams';
+    if (haveTeams || haveAlerts) {
+      $('teamsTab').hidden = false; TRACK_NAME.teams = '알림';
+      if (haveTeams) $('lgTeams').hidden = false;
     }
+    function updBadges() {
+      var uc = haveTeams ? unreadCount() : 0, ac = alertTotal(), all = uc + ac;
+      $('srcBadgeTeams').textContent = uc > 99 ? '99+' : String(uc); $('srcBadgeTeams').hidden = !uc;
+      $('srcBadgeUwin').textContent = String(ac); $('srcBadgeUwin').hidden = !ac;
+      $('teamsBadge').textContent = all > 99 ? '99+' : String(all); $('teamsBadge').hidden = !all;
+    }
+    updBadges();
     function fmtMsgTime(s) { var d = new Date(s); return pad(d.getMonth() + 1) + '.' + pad(d.getDate()) + ' (' + DOW[d.getDay()] + ') ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
     // 완료 처리한 일정·제출 안내(이 PC에만 저장). 같은 메시지·같은 날짜면 다시 띄우지 않는다.
     var doneSet = {}, showDone = false;
@@ -976,7 +1028,7 @@
         });
       }
       var mb = $('tvMsgs'); mb.textContent = '';
-      var ms = (teams.messages || []).filter(function (m) { return room === 'all' || m.room === room; }).slice(0, 5);   // 최근 5개만
+      var ms = (teams.messages || []).filter(function (m) { return room === 'all' || m.room === room; }).slice(0, 3);   // 최근 3개만
       if (!ms.length) mb.appendChild(el('div', 'tv-empty', '메시지가 없습니다.'));
       ms.forEach(function (m) {
         var w = el('div', 'tv-msg'), h = el('div', 'h');
@@ -991,8 +1043,36 @@
       });
     }
     Array.prototype.forEach.call($('roomSeg').querySelectorAll('button'), function (b) { b.addEventListener('click', function () { room = b.getAttribute('data-room'); renderTeams(); }); });
+    function alItem(d, t, href) {
+      var n = el(href ? 'a' : 'div', 'al-item');
+      if (href) { n.href = href; n.target = '_blank'; n.rel = 'noopener'; }
+      if (d) n.appendChild(el('div', 'd', d));
+      n.appendChild(el('div', 't', t)); return n;
+    }
+    function fillList(id, rows, empty) {
+      var b = $(id); b.textContent = '';
+      if (!rows.length) { b.appendChild(el('div', 'tv-empty', empty)); return; }
+      rows.forEach(function (r) { b.appendChild(r); });
+    }
+    var GW_URL = 'https://gw.ulsan.ac.kr/ezPortal/Main/IndexPortal';
+    function renderAlerts() {
+      var bad = astatus && astatus.ok === false;
+      $('alertsUpd').textContent = (alerts && alerts.updatedAt ? '읽은 시각 ' + fmtTs(alerts.updatedAt) : '') + (bad ? ' · ⚠ ' + (astatus.message || '읽기 실패') : '');
+      var pane = $('uwinPane'); var old = pane.querySelector('.al-err'); if (old) old.remove();
+      if (!haveAlerts) {
+        pane.insertBefore(el('div', 'al-err', HOST ? '아직 읽어온 UWIN·그룹웨어 알림이 없습니다. 위의 ⟳ 버튼을 눌러 읽어오세요.' : '이 PC의 위젯에서만 볼 수 있습니다.'), pane.firstChild);
+        ['alApprove', 'alGwApr', 'alMail', 'alOther'].forEach(function (i) { $(i).textContent = ''; });
+        return;
+      }
+      var gw = alerts.gw;
+      fillList('alApprove', alApprove.map(function (a) { return alItem(a.menu, a.title, a.url); }), '처리할 결의서 결재가 없습니다.');
+      fillList('alGwApr', (gw.approvals || []).map(function (a) { return alItem((a.date || '') + (a.from ? ' · ' + a.from : ''), a.title, GW_URL); }), '결재할 문서가 없습니다.');
+      fillList('alMail', (gw.mails || []).map(function (m) { return alItem((m.date || '') + (m.from ? ' · ' + m.from : ''), m.title, GW_URL); }), '안 읽은 메일이 없습니다.');
+      fillList('alOther', alOther.map(function (a) { return alItem(a.menu, a.title, a.url); }), '다른 UWIN 알림이 없습니다.');
+    }
+    function setSrc() { $('teamsPane').hidden = !haveTeams; renderAlerts(); renderTeams(); }
     function setTrack(t, keepOpen) {
-      if (t === 'teams' && !haveTeams) t = 'all';
+      if (t === 'teams' && !haveTeams && !haveAlerts) t = 'all';
       var wasTeams = track === 'teams';
       track = t; try { localStorage.setItem('track', t); } catch (e) {}
       Array.prototype.forEach.call($('trackSeg').querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-track') === t)); });
@@ -1000,9 +1080,9 @@
       document.querySelector('.calcard').style.display = isT ? 'none' : '';
       $('teamsView').classList.toggle('on', isT);
       if (isT) {
-        renderTeams();
-        var n = newest(); if (n) { try { localStorage.setItem('teamsSeen', n); } catch (e) {} }   // 열어서 본 것으로 처리(이번 화면에서는 새 글 표시를 유지)
-        $('teamsBadge').hidden = true; closeDrawer();
+        setSrc();
+        if (haveTeams) { var n = newest(); if (n) { try { localStorage.setItem('teamsSeen', n); } catch (e) {} } }   // 열어서 본 것으로 처리(이번 화면에서는 새 글 표시를 유지)
+        $('teamsBadge').textContent = String(alertTotal()); $('teamsBadge').hidden = !alertTotal(); closeDrawer();
         return;
       }
       if (wasTeams) { var n2 = newest(); if (n2) seenBefore = n2; }
@@ -1014,6 +1094,7 @@
     rangeTo = uwin ? uwin.rangeTo : null;
     var saved = 'all'; try { saved = localStorage.getItem('track') || 'all'; } catch (e) {}
     var hh = (location.hash || '').replace('#', ''); if (TRACK_NAME[hh] !== undefined) saved = hh;   // 주소 끝에 #C1 · #B3 를 붙이면 그 보기로 연다
+    try { if (sessionStorage.getItem('openSrc') === 'uwin') { sessionStorage.removeItem('openSrc'); if (haveAlerts) { src = 'uwin'; saved = 'teams'; } } } catch (e) {}
     setTrack(TRACK_NAME[saved] !== undefined ? saved : 'all');
   });
   render();
