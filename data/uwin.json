@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-02T02:01:07.822Z",
+ "generatedAt": "2026-12-03T05:42:50.707Z",
  "rangeFrom": "2026-10-16",
- "rangeTo": "2027-01-01",
+ "rangeTo": "2027-01-02",
  "events": [
   {
    "name": "이상욱",
@@ -722,6 +722,30 @@
    "from": null,
    "to": null,
    "purpose": "2026년 앵커 성과포럼 참석 (충북 오송)"
+  },
+  {
+   "name": "최지현",
+   "tracks": [
+    "B3"
+   ],
+   "type": "반일연가",
+   "start": "2026-12-03",
+   "end": "2026-12-03",
+   "from": "09:00",
+   "to": "14:00",
+   "purpose": null
+  },
+  {
+   "name": "김정연",
+   "tracks": [
+    "C1"
+   ],
+   "type": "연가",
+   "start": "2026-12-04",
+   "end": "2026-12-04",
+   "from": null,
+   "to": null,
+   "purpose": null
   }
  ]
 }
