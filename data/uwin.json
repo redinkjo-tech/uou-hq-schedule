@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T01:01:40.996Z",
+ "generatedAt": "2026-12-04T08:01:16.695Z",
  "rangeFrom": "2026-10-16",
  "rangeTo": "2027-01-03",
  "events": [
@@ -746,6 +746,56 @@
    "from": null,
    "to": null,
    "purpose": null
+  },
+  {
+   "name": "장준민",
+   "tracks": [
+    "C1",
+    "B3"
+   ],
+   "type": "조퇴",
+   "start": "2026-12-04",
+   "end": "2026-12-04",
+   "from": "16:00",
+   "to": "18:00",
+   "purpose": null
+  },
+  {
+   "name": "김근아",
+   "tracks": [
+    "B3"
+   ],
+   "type": "출장",
+   "start": "2026-12-07",
+   "end": "2026-12-07",
+   "from": null,
+   "to": null,
+   "purpose": "2026년 울산 환경교육 성과공유회 참석 (울산)"
+  },
+  {
+   "name": "조인주",
+   "tracks": [
+    "C1",
+    "B3"
+   ],
+   "type": "출장",
+   "start": "2026-12-07",
+   "end": "2026-12-07",
+   "from": null,
+   "to": null,
+   "purpose": "2026년 울산 환경교육 성과공유회 참석 (울산)"
+  },
+  {
+   "name": "최지현",
+   "tracks": [
+    "B3"
+   ],
+   "type": "출장",
+   "start": "2026-12-07",
+   "end": "2026-12-07",
+   "from": null,
+   "to": null,
+   "purpose": "2026년 울산 환경교육 성과공유회 참석 (울산)"
   }
  ]
 }
