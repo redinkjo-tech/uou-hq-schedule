@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-07T02:01:24.999Z",
+ "generatedAt": "2026-12-08T00:46:43.383Z",
  "rangeFrom": "2026-10-16",
- "rangeTo": "2027-01-06",
+ "rangeTo": "2027-01-07",
  "events": [
   {
    "name": "이상욱",
@@ -746,6 +746,19 @@
    "from": null,
    "to": null,
    "purpose": null
+  },
+  {
+   "name": "이상욱",
+   "tracks": [
+    "C1",
+    "B3"
+   ],
+   "type": "출장",
+   "start": "2026-12-04",
+   "end": "2026-12-05",
+   "from": null,
+   "to": null,
+   "purpose": "학회(학술회의) (서울)"
   },
   {
    "name": "장준민",
