@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-08T09:01:14.712Z",
+ "generatedAt": "2026-12-09T03:01:20.710Z",
  "rangeFrom": "2026-10-16",
- "rangeTo": "2027-01-07",
+ "rangeTo": "2027-01-08",
  "events": [
   {
    "name": "이상욱",
@@ -822,6 +822,31 @@
    "from": "17:00",
    "to": "18:00",
    "purpose": null
+  },
+  {
+   "name": "윤순영",
+   "tracks": [
+    "B3"
+   ],
+   "type": "연가",
+   "start": "2026-12-10",
+   "end": "2026-12-10",
+   "from": null,
+   "to": null,
+   "purpose": null
+  },
+  {
+   "name": "장준민",
+   "tracks": [
+    "C1",
+    "B3"
+   ],
+   "type": "출장",
+   "start": "2026-12-11",
+   "end": "2026-12-11",
+   "from": null,
+   "to": null,
+   "purpose": "2026 지역사회 문제해결 성과포럼 참석 (울산)"
   },
   {
    "name": "김근아",
