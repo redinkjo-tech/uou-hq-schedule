@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-09T06:01:25.329Z",
+ "generatedAt": "2026-12-10T00:20:40.290Z",
  "rangeFrom": "2026-10-16",
- "rangeTo": "2027-01-08",
+ "rangeTo": "2027-01-09",
  "events": [
   {
    "name": "이상욱",
@@ -834,6 +834,19 @@
    "from": null,
    "to": null,
    "purpose": null
+  },
+  {
+   "name": "이상욱",
+   "tracks": [
+    "C1",
+    "B3"
+   ],
+   "type": "출장",
+   "start": "2026-12-11",
+   "end": "2026-12-11",
+   "from": null,
+   "to": null,
+   "purpose": "일반출장 (울산)"
   },
   {
    "name": "장준민",
