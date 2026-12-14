@@ -1,7 +1,5 @@
 {
-    "lastAttemptAt":  "2026-12-14T04:01:59.9187747Z",
-    "ok":  true,
-    "code":  null,
-    "message":  "정상",
-    "fix":  null
+ "lastAttemptAt": "2026-12-14T05:00:02.552Z",
+ "ok": false,
+ "code": "A 2026.11.30 응답 이상 status=200"
 }
