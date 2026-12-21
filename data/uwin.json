@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-21T07:02:02.943Z",
+ "generatedAt": "2026-12-21T08:01:45.784Z",
  "rangeFrom": "2026-10-16",
  "rangeTo": "2027-01-20",
  "events": [
@@ -1034,6 +1034,18 @@
    "from": null,
    "to": null,
    "purpose": "일반출장 (울산)"
+  },
+  {
+   "name": "천아름",
+   "tracks": [
+    "C1"
+   ],
+   "type": "출장",
+   "start": "2026-12-17",
+   "end": "2026-12-17",
+   "from": null,
+   "to": null,
+   "purpose": "2027학년도 시민대학 신입생 모집 홍보 (울산광역시)"
   },
   {
    "name": "윤순영",
