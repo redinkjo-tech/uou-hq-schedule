@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-18T01:02:20.103Z",
+ "generatedAt": "2026-12-21T05:01:47.416Z",
  "rangeFrom": "2026-10-16",
- "rangeTo": "2027-01-17",
+ "rangeTo": "2027-01-20",
  "events": [
   {
    "name": "이상욱",
@@ -1036,6 +1036,18 @@
    "purpose": "일반출장 (울산)"
   },
   {
+   "name": "윤순영",
+   "tracks": [
+    "B3"
+   ],
+   "type": "출장",
+   "start": "2026-12-18",
+   "end": "2026-12-18",
+   "from": null,
+   "to": null,
+   "purpose": "U-ECO 탄소중립 창업 메이커톤 상장 수령 (울산)"
+  },
+  {
    "name": "이윤호",
    "tracks": [
     "B3"
@@ -1046,6 +1058,19 @@
    "from": null,
    "to": null,
    "purpose": "협의회및세미나 (진주)"
+  },
+  {
+   "name": "조인주",
+   "tracks": [
+    "C1",
+    "B3"
+   ],
+   "type": "출장",
+   "start": "2026-12-18",
+   "end": "2026-12-18",
+   "from": null,
+   "to": null,
+   "purpose": "2026년도 해양폐기물 자원순환 협의체 회의 참석 (충북 청주시 오송 (오송선하마루 대회의실))"
   },
   {
    "name": "천아름",
@@ -1060,6 +1085,19 @@
    "purpose": null
   },
   {
+   "name": "이상욱",
+   "tracks": [
+    "C1",
+    "B3"
+   ],
+   "type": "출장",
+   "start": "2026-12-21",
+   "end": "2026-12-21",
+   "from": null,
+   "to": null,
+   "purpose": "일반출장 (울산광역시)"
+  },
+  {
    "name": "조인주",
    "tracks": [
     "C1",
@@ -1071,6 +1109,31 @@
    "from": null,
    "to": null,
    "purpose": null
+  },
+  {
+   "name": "윤순영",
+   "tracks": [
+    "B3"
+   ],
+   "type": "공가",
+   "start": "2026-12-23",
+   "end": "2026-12-23",
+   "from": null,
+   "to": null,
+   "purpose": null
+  },
+  {
+   "name": "이상욱",
+   "tracks": [
+    "C1",
+    "B3"
+   ],
+   "type": "출장",
+   "start": "2026-12-24",
+   "end": "2026-12-24",
+   "from": null,
+   "to": null,
+   "purpose": "일반출장 (울산)"
   }
  ]
 }
