@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-21T08:01:45.784Z",
+ "generatedAt": "2026-12-23T00:46:25.238Z",
  "rangeFrom": "2026-10-16",
- "rangeTo": "2027-01-20",
+ "rangeTo": "2027-01-22",
  "events": [
   {
    "name": "이상욱",
@@ -1110,6 +1110,19 @@
    "purpose": "일반출장 (울산광역시)"
   },
   {
+   "name": "장준민",
+   "tracks": [
+    "C1",
+    "B3"
+   ],
+   "type": "출장",
+   "start": "2026-12-21",
+   "end": "2026-12-21",
+   "from": null,
+   "to": null,
+   "purpose": "2026년 울산대학교 앵커 사업 신규 평가 참석 (울산 남구)"
+  },
+  {
    "name": "조인주",
    "tracks": [
     "C1",
@@ -1146,6 +1159,31 @@
    "from": null,
    "to": null,
    "purpose": "일반출장 (울산)"
+  },
+  {
+   "name": "장준민",
+   "tracks": [
+    "C1",
+    "B3"
+   ],
+   "type": "연가",
+   "start": "2026-12-24",
+   "end": "2026-12-24",
+   "from": null,
+   "to": null,
+   "purpose": null
+  },
+  {
+   "name": "김정연",
+   "tracks": [
+    "C1"
+   ],
+   "type": "연가",
+   "start": "2026-12-28",
+   "end": "2026-12-28",
+   "from": null,
+   "to": null,
+   "purpose": null
   }
  ]
 }
