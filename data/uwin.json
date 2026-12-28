@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-24T07:01:32.688Z",
+ "generatedAt": "2026-12-28T00:05:52.109Z",
  "rangeFrom": "2026-10-16",
- "rangeTo": "2027-01-23",
+ "rangeTo": "2027-01-27",
  "events": [
   {
    "name": "이상욱",
@@ -1181,6 +1181,18 @@
    "type": "연가",
    "start": "2026-12-28",
    "end": "2026-12-28",
+   "from": null,
+   "to": null,
+   "purpose": null
+  },
+  {
+   "name": "천아름",
+   "tracks": [
+    "C1"
+   ],
+   "type": "연가",
+   "start": "2026-12-31",
+   "end": "2026-12-31",
    "from": null,
    "to": null,
    "purpose": null
