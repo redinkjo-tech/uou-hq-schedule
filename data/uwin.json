@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-28T02:01:12.878Z",
+ "generatedAt": "2026-12-30T00:41:31.800Z",
  "rangeFrom": "2026-10-16",
- "rangeTo": "2027-01-27",
+ "rangeTo": "2027-01-29",
  "events": [
   {
    "name": "이상욱",
@@ -1193,6 +1193,19 @@
    "type": "연가",
    "start": "2026-12-31",
    "end": "2026-12-31",
+   "from": null,
+   "to": null,
+   "purpose": null
+  },
+  {
+   "name": "조인주",
+   "tracks": [
+    "C1",
+    "B3"
+   ],
+   "type": "연가",
+   "start": "2027-01-07",
+   "end": "2027-01-07",
    "from": null,
    "to": null,
    "purpose": null
